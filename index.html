@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FITAI — Your Healthy Habit Coach</title><meta name="theme-color" content="#080f1d"><meta name="description" content="FITAI helps you build healthy habits with movement, balanced food, activity tracking and an optional AI coach."><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#0b1020;--panel:#131b30;--panel2:#19243d;--text:#f4f7ff;--muted:#9eabc5;--line:#293653;--mint:#62e6bd;--blue:#83a8ff;--yellow:#ffd477;--pink:#ff91b5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1c3152 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.sidebar{padding:25px 17px;border-right:1px solid var(--line);background:#0d1426;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:850;letter-spacing:.5px;padding:5px 10px 28px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--mint),#5b9cff);display:grid;place-items:center;color:#081425;font-weight:900}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:var(--muted);padding:12px 14px;border-radius:12px;text-align:left;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#1b2945;color:white}.nav .ico{width:21px;text-align:center}.side-note{position:absolute;bottom:20px;left:18px;right:18px;padding:14px;background:#15233b;border:1px solid var(--line);border-radius:15px;color:var(--muted);font-size:12px}
+main{padding:30px 34px 60px;max-width:1450px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:27px}.eyebrow{color:var(--mint);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1.5px}.top h1{font-size:29px;margin:3px 0}.sub{color:var(--muted)}.top-actions{display:flex;gap:10px;align-items:center}.pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 13px;color:var(--text)}.avatar{width:40px;height:40px;border-radius:50%;background:#293b60;display:grid;place-items:center;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,rgba(25,36,61,.98),rgba(17,26,46,.98));border:1px solid var(--line);border-radius:19px;padding:20px;min-width:0}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.hero{background:linear-gradient(115deg,#1b3d4a,#20345b 60%,#29365d);position:relative;overflow:hidden;min-height:205px}.hero:after{content:"✦";position:absolute;font-size:190px;right:38px;top:-58px;color:#ffffff12}.hero h2{font-size:28px;max-width:520px;margin:9px 0}.hero p{color:#d0deed;max-width:520px}.btn{border:0;border-radius:11px;padding:10px 15px;background:var(--mint);color:#092018;font-weight:800}.btn.secondary{background:#263858;color:var(--text);border:1px solid #3a4d70}.btn.small{padding:7px 10px;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed}.stat{display:flex;align-items:center;justify-content:space-between}.stat strong{font-size:27px;display:block;margin-top:5px}.stat-icon{width:43px;height:43px;border-radius:14px;background:#253a55;display:grid;place-items:center;font-size:21px}.muted{color:var(--muted)}.section-title{font-size:18px;margin:0 0 15px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.progress{height:8px;background:#27334d;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{height:100%;display:block;background:linear-gradient(90deg,var(--mint),#8eb9ff);border-radius:99px}.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item-icon{width:43px;height:43px;border-radius:13px;background:#263753;display:grid;place-items:center;font-size:21px;flex-shrink:0}.item-main{flex:1;min-width:0}.item-main b{display:block}.tag{font-size:11px;color:var(--mint);background:#173b3a;padding:4px 8px;border-radius:99px;white-space:nowrap}.view{display:none}.view.active{display:block}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:#0e172a;color:var(--text);padding:11px 12px;border-radius:10px;outline:none}textarea{min-height:95px;resize:vertical}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--muted);font-size:12px;margin:3px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{min-height:72px;border:1px solid var(--line);border-radius:10px;padding:7px;background:#101a2e;color:var(--muted);font-size:12px}.day.today{border-color:var(--mint)}.day.done{background:#173b38;color:#d9fff3}.day b{display:block;color:var(--text);font-size:14px}.chat{height:310px;overflow:auto;background:#0d1628;border:1px solid var(--line);border-radius:13px;padding:13px;margin:12px 0}.bubble{max-width:88%;padding:10px 12px;border-radius:13px;margin:8px 0;background:#202e49}.bubble.me{margin-left:auto;background:#17473f}.chat-compose{display:flex;gap:8px}.chat-compose input{flex:1}.notice{background:#332e20;border:1px solid #62532d;color:#f6dfaa;padding:12px;border-radius:12px;font-size:13px}.success{color:var(--mint)}.empty{padding:25px;text-align:center;color:var(--muted)}.hidden{display:none!important}
+@media(max-width:850px){.app{display:block}.sidebar{height:auto;position:sticky;z-index:5;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:2px 7px 10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.side-note{display:none}main{padding:22px 15px 50px}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.top{align-items:flex-start}.top h1{font-size:24px}.top-actions .pill{display:none}}
+@media(min-width:851px) and (max-width:1100px){.span-8,.span-7{grid-column:span 12}.span-5,.span-4{grid-column:span 6}}
+
+#walkMap{height:340px;border-radius:14px;border:1px solid var(--line);overflow:hidden;background:#0e172a}
+.metric{background:#101a2e;border:1px solid var(--line);padding:13px;border-radius:13px}.metric strong{font-size:23px;display:block}
+.onboard{position:fixed;inset:0;background:#070c18ed;z-index:20;display:none;place-items:center;padding:18px}.onboard.show{display:grid}.onboard-card{width:min(650px,100%);max-height:90vh;overflow:auto;background:#131e34;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 25px 80px #0008}
+@media(max-width:650px){#walkMap{height:280px}.field-row{grid-template-columns:1fr}}
+
+.tool-card{background:#101a2e;border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0}.tool-card .tool-meta{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.tool-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+
+/* FITAI refreshed visual system */
+:root{--bg:#080f1d;--panel:#111d31;--panel2:#182943;--line:#2a3b56;--mint:#70f0c7;--blue:#8cb7ff}
+body{background:radial-gradient(ellipse at 78% -8%,#23436a 0,transparent 38%),linear-gradient(180deg,#080f1d,#0b1424 60%,#080f1d)}
+.sidebar{background:rgba(8,16,30,.94);backdrop-filter:blur(14px)}
+.brand{font-size:23px;letter-spacing:1px}
+.logo{box-shadow:0 8px 28px #62e6bd33}
+.nav button{transition:background .18s ease,color .18s ease,transform .18s ease}
+.nav button:hover{transform:translateX(2px)}
+.card{box-shadow:0 12px 34px #0002;transition:border-color .18s ease,transform .18s ease}
+.card:hover{border-color:#405b7e}
+.hero{background:radial-gradient(circle at 88% 24%,#5ce8c522,transparent 24%),linear-gradient(120deg,#153b43,#1b3155 58%,#25345a)}
+.hero h2{letter-spacing:-.7px;line-height:1.15}
+.btn{transition:transform .16s ease,filter .16s ease;box-shadow:0 5px 16px #62e6bd18}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn.secondary{box-shadow:none}
+input:focus,select:focus,textarea:focus{border-color:var(--mint);box-shadow:0 0 0 3px #70f0c71c}
+.day{cursor:pointer;transition:background .15s,border-color .15s}
+.day:hover{border-color:var(--mint);background:#193b3a}
+.tool-card{transition:border-color .18s ease}
+.tool-card:hover{border-color:#4b678d}
+.top{padding-bottom:4px}
+@media(max-width:850px){.sidebar{backdrop-filter:blur(14px)}.nav button{font-size:13px}.brand{font-size:20px}}
+
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">F</div> FITAI</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-view="dashboard"><span class="ico">⌂</span>Overview</button>
+  <button data-view="walk"><span class="ico">📍</span>GPS Walk</button>
+  <button data-view="workouts"><span class="ico">🏃</span>Workouts</button>
+  <button data-view="nutrition"><span class="ico">🥗</span>Food & Nutrition</button>
+  <button data-view="calendar"><span class="ico">▦</span>Calendar</button>
+  <button data-view="coach"><span class="ico">✦</span>AI Coach</button>
+  <button data-view="ai-tools"><span class="ico">🧠</span>AI Tools</button>
+  <button data-view="settings"><span class="ico">⚙</span>AI & Settings</button>
+ </nav>
+ <div class="side-note">🌱 <b style="color:white">Healthy habits first</b><br>FITAI encourages safe movement, balanced meals, rest and consistency — not extreme goals.</div>
+</aside>
+<main>
+<header class="top"><div><div class="eyebrow">YOUR PERSONAL WELLNESS SPACE</div><h1 id="greeting">Good day 👋</h1><div class="sub">Small healthy steps add up. Let's make today count.</div></div><div class="top-actions"><span class="pill" id="dateLabel">Today</span><div class="avatar">F</div></div></header>
+
+<section class="view active" id="dashboard">
+ <div class="grid">
+  <div class="card hero span-12"><div class="eyebrow">WELCOME TO FITAI</div><h2>Build strength. Feel good. Keep growing.</h2><p>Your friendly fitness companion for movement, balanced nutrition, hydration and healthy routines.</p><p id="profileSummary" style="font-size:13px;color:#d0deed"></p><button class="btn" onclick="showView('workouts')">Explore today's movement →</button></div>
+  <div class="card span-4"><div class="stat"><div><span class="muted">Movement sessions</span><strong id="sessionCount">0</strong><span class="muted">logged this week</span></div><div class="stat-icon">🏃</div></div></div>
+  <div class="card span-4"><div class="stat"><div><span class="muted">Water check-ins</span><strong id="waterCount">0</strong><span class="muted">glasses logged today</span></div><div class="stat-icon">💧</div></div><button class="btn small secondary" style="margin-top:12px" onclick="addWater()">+ Add a glass</button></div>
+  <div class="card span-4"><div class="stat"><div><span class="muted">Healthy habit streak</span><strong id="streak">0 days</strong><span class="muted">keep it gentle</span></div><div class="stat-icon">🌱</div></div></div>
+  <div class="card span-7"><div class="row"><h3 class="section-title">Today's suggested routine</h3><span class="tag">Beginner friendly</span></div>
+   <div class="item"><div class="item-icon">🚶</div><div class="item-main"><b>Easy warm-up walk</b><span class="muted">5–10 minutes · comfortable pace</span></div></div>
+   <div class="item"><div class="item-icon">🧘</div><div class="item-main"><b>Mobility & stretching</b><span class="muted">5 minutes · gentle range of motion</span></div></div>
+   <div class="item"><div class="item-icon">💪</div><div class="item-main"><b>Bodyweight basics</b><span class="muted">Choose 2–3 comfortable exercises</span></div></div>
+   <button class="btn small" onclick="showView('workouts')">See exercise library</button>
+  </div>
+  <div class="card span-5"><h3 class="section-title">Your daily balance</h3><div class="item"><div class="item-icon">🥑</div><div class="item-main"><b>Eat a variety of foods</b><span class="muted">Include grains, protein, fruit or veg</span></div></div><div class="item"><div class="item-icon">😴</div><div class="item-main"><b>Make room for rest</b><span class="muted">Recovery is part of fitness</span></div></div><div class="item"><div class="item-icon">💧</div><div class="item-main"><b>Drink water regularly</b><span class="muted">Especially when active or it's hot</span></div></div></div>
+  <div class="card span-12"><div class="row"><h3 class="section-title">Recent activity</h3><button class="btn small secondary" onclick="showView('calendar')">Open calendar</button></div><div id="recentActivity" class="muted">No sessions yet. Log a movement session to see it here.</div></div>
+ </div>
+</section>
+
+<section class="view" id="walk"><div class="grid">
+ <div class="card span-12"><div class="eyebrow">GPS WALK TRACKER · OPT-IN ONLY</div><h2>Track a walk</h2><p class="muted">Press Start only when you are ready. Your browser will ask permission to use location. Tracking stops when you press Stop; route points stay on this device.</p>
+ <div class="row" style="justify-content:flex-start;flex-wrap:wrap;margin:14px 0"><button class="btn" id="startWalk" onclick="startWalk()">▶ Start walk</button><button class="btn secondary" id="stopWalk" onclick="stopWalk()" disabled>■ Stop & save</button><button class="btn secondary" onclick="clearWalkData()">Clear saved routes</button></div>
+ <div class="grid"><div class="span-4 metric"><span class="muted">Distance</span><strong id="walkDistance">0.00 km</strong></div><div class="span-4 metric"><span class="muted">Duration</span><strong id="walkDuration">00:00</strong></div><div class="span-4 metric"><span class="muted">GPS status</span><strong id="gpsStatus" style="font-size:16px">Not tracking</strong></div></div>
+ <div id="walkMap" style="margin-top:16px"></div><div class="muted" style="font-size:12px;margin-top:10px">Map tiles are provided by OpenStreetMap and need an internet connection. GPS may be inaccurate indoors. Avoid sharing your live location or walking alone in unfamiliar places; follow local safety guidance.</div>
+ </div><div class="card span-12"><h3 class="section-title">Saved walks</h3><div id="walkHistory" class="muted">No walks saved yet.</div></div>
+ </div></section>
+
+<section class="view" id="workouts"><div class="grid">
+ <div class="card span-12"><div class="eyebrow">MOVE AT YOUR OWN PACE</div><h2>Exercise library</h2><p class="muted">Pick activities that feel comfortable. Stop if something hurts, and ask a trusted adult or qualified professional for guidance when needed.</p><div class="field-row"><div class="field"><label>Choose a focus</label><select id="focusFilter" onchange="renderExercises()"><option>All</option><option>Full body</option><option>Upper body</option><option>Lower body</option><option>Core</option><option>Mobility</option><option>Cardio</option></select></div><div class="field"><label>Experience</label><select id="levelFilter" onchange="renderExercises()"><option>All levels</option><option>Beginner</option><option>Gentle</option></select></div></div><div id="exerciseList"></div></div>
+ <div class="card span-12"><h3 class="section-title">Log a movement session</h3><div class="field-row"><div class="field"><label>Activity</label><input id="activityName" placeholder="e.g. Walk, cycling, football"></div><div class="field"><label>Minutes (optional)</label><input id="activityMinutes" type="number" min="1" max="300" placeholder="20"></div></div><button class="btn" onclick="logActivity()">Save session</button><span id="logMsg" class="success" style="margin-left:12px"></span></div>
+ </div></section>
+
+<section class="view" id="nutrition"><div class="grid">
+ <div class="card span-7"><div class="eyebrow">FOOD IS FUEL AND ENJOYMENT</div><h2>Food & nutrition journal</h2><p class="muted">Record meals without judging them. Aim for variety, regular meals and foods you enjoy.</p><div class="field-row"><div class="field"><label>Meal</label><select id="mealType"><option>Breakfast</option><option>Lunch</option><option>Snack</option><option>Dinner</option></select></div><div class="field"><label>Food</label><input id="foodName" placeholder="e.g. rice, dal, vegetables"></div></div><div class="field"><label>Notes (optional)</label><input id="foodNotes" placeholder="How was it? Any ingredients?"></div><button class="btn" onclick="addMeal()">Add meal</button><h3 class="section-title" style="margin-top:24px">Today's food journal</h3><div id="mealList" class="muted">No meals added yet.</div></div>
+ <div class="card span-5"><h3 class="section-title">Balanced plate idea</h3><div style="font-size:62px;text-align:center;padding:10px">🥦 🍚 🥚</div><p class="muted">A helpful meal can include vegetables or fruit, grains or starchy foods, and a protein source such as beans, lentils, eggs, fish, dairy, tofu or meat. Needs vary from person to person.</p><div class="notice">FITAI does not set calorie limits or weight-loss targets. If you have nutrition concerns, talk with a parent/guardian and a registered dietitian or healthcare professional.</div><h3 class="section-title" style="margin-top:20px">Food knowledge</h3><p class="muted">Protein, carbohydrates, fats, vitamins, minerals and water all have important roles. No single food makes or breaks a healthy diet.</p></div>
+ </div></section>
+
+<section class="view" id="calendar"><div class="grid"><div class="card span-12"><div class="row"><div><div class="eyebrow">YOUR CONSISTENCY, NOT PERFECTION</div><h2>Activity calendar</h2><p class="muted">Your saved movement sessions appear on their dates.</p></div><div class="row"><button class="btn small secondary" onclick="changeMonth(-1)">←</button><b id="monthName"></b><button class="btn small secondary" onclick="changeMonth(1)">→</button></div></div><div class="calendar" id="calendarGrid" style="margin-top:18px"></div><div id="selectedDay" class="muted" style="margin-top:15px">Select a day to view its activity.</div></div></div></section>
+
+<section class="view" id="coach"><div class="grid"><div class="card span-8"><div class="eyebrow">YOUR FRIENDLY FITNESS HELPER</div><h2>AI Coach</h2><p class="muted">Ask for a gentle routine, exercise explanations, meal ideas or help building healthy habits. When a real provider is connected and selected, messages are sent to that provider.</p><div class="chat" id="chat"><div class="bubble">Hi! I’m FITAI. Connect a real AI provider in AI Tools and select it as your default to get live responses. Until then, I can show a small built-in demo reply. 🌱</div></div><div class="chat-compose"><input id="chatInput" placeholder="Ask your fitness question…" onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">Send</button></div><div class="muted" style="font-size:12px;margin-top:10px">For live AI in a published version, connect the secure FITAI backend. Browser-only provider calls may fail due to CORS and expose keys.</div></div><div class="card span-4"><h3 class="section-title">Try asking</h3><button class="btn secondary small" style="display:block;margin:7px 0" onclick="quickAsk('Make me a gentle beginner routine')">Beginner routine</button><button class="btn secondary small" style="display:block;margin:7px 0" onclick="quickAsk('Suggest a balanced breakfast')">Balanced breakfast</button><button class="btn secondary small" style="display:block;margin:7px 0" onclick="quickAsk('Explain how to do a safe squat')">Explain squats</button><button class="btn secondary small" style="display:block;margin:7px 0" onclick="quickAsk('How can I remember to drink water?')">Water reminders</button><div class="notice" style="margin-top:18px">AI responses are general information, not medical advice. Ask a trusted adult or health professional about pain, injuries or health concerns.</div></div></div></section>
+
+<section class="view" id="ai-tools"><div class="grid">
+ <div class="card span-12"><div class="eyebrow">YOUR PERSONAL AI WORKSPACE</div><h2>AI Tool Marketplace</h2><p class="muted">Add compatible AI services, choose a default assistant and assign different providers to different tasks.</p>
+ <div class="notice">This preview can make real test/chat requests directly from your browser for supported APIs. This is for private testing only: keys stay in memory, but are exposed to the browser. Use a secure backend before publishing.</div></div>
+ <div class="card span-7"><div class="row"><h3 class="section-title">My AI tools</h3><button class="btn small secondary" onclick="exportAITools()">Export settings</button></div><div id="aiToolList"></div>
+ <h3 class="section-title" style="margin-top:20px">Add a custom AI tool</h3>
+ <div class="field-row"><div class="field"><label>Tool name</label><input id="customAIName" placeholder="e.g. My Fitness AI"></div><div class="field"><label>Provider type</label><select id="customAIType"><option>OpenAI-compatible API</option><option>Gemini API</option><option>Claude API</option><option>Other OpenAI-compatible API</option></select></div></div>
+ <div class="field"><label>API endpoint URL</label><input id="customAIEndpoint" type="url" placeholder="https://api.example.com/v1/chat/completions"></div>
+ <div class="field-row"><div class="field"><label>Model name</label><input id="customAIModel" placeholder="Model ID from provider"></div><div class="field"><label>API key (private local test only — do not publish)</label><input id="customAIKey" type="password" placeholder="Paste API key"></div></div>
+ <button class="btn" onclick="addCustomAI()">＋ Add AI tool</button> <span id="customAIMsg" class="success"></span><div class="notice" style="margin-top:12px"><b>Testing mode:</b> this preview calls providers directly from your browser. Your API key is not saved to local storage, but it is visible to your browser while this page is open. Do not use this on a public website or a shared computer. Some providers block browser calls (CORS). A secure backend is required before publishing. API usage may cost money; get a parent or guardian’s permission before using a paid API.</div>
+ </div>
+ <div class="card span-5"><h3 class="section-title">Default AI & task assignment</h3>
+ <div class="field"><label>Default assistant</label><select id="defaultAI" onchange="setDefaultAI()"></select></div>
+ <div id="taskAssignments"></div>
+ <button class="btn secondary" onclick="saveTaskAssignments()">Save task assignments</button>
+ <h3 class="section-title" style="margin-top:22px">Configuration test</h3><p class="muted">Sends a real short test request to the selected provider.</p>
+ <button class="btn small" onclick="checkAISetup()">Check selected AI setup</button><p id="aiTestResult" class="muted" style="font-size:13px"></p>
+ </div>
+ <div class="card span-12"><h3 class="section-title">Supported integrations</h3><p class="muted">You can add a provider when it offers an API and you have permission to use it. Different providers may need different request formats, model IDs and billing arrangements.</p><span class="chip">OpenAI / ChatGPT API</span><span class="chip">Google Gemini API</span><span class="chip">Anthropic Claude API</span><span class="chip">DeepSeek API</span><span class="chip">OpenAI-compatible services</span><span class="chip">Custom REST APIs</span></div>
+ </div></section>
+
+<section class="view" id="settings"><div class="grid"><div class="card span-12"><div class="eyebrow">MAKE FITAI YOURS</div><h2>Preferences & AI setup</h2><p class="muted">Manage your connected AI providers in the AI Tools section. Your profile and app preferences are below.</p><button class="btn" onclick="showView('ai-tools')">Open AI Tools</button></div><div class="card span-5"><h3 class="section-title">Profile & preferences</h3><div class="field"><label>Display name</label><input id="userName" placeholder="Your name"></div>
+ <div class="field-row"><div class="field"><label>Age</label><input id="userAge" type="number" min="5" max="100" placeholder="Age"></div><div class="field"><label>Height (cm, optional)</label><input id="userHeight" type="number" min="80" max="250" placeholder="Height"></div></div>
+ <div class="field"><label>Weight (optional; private profile note)</label><input id="userWeight" type="number" min="15" max="300" placeholder="Weight in kg"></div>
+ <div class="field"><label>Wellbeing goal</label><select id="wellGoal"><option>Build healthy habits</option><option>Improve strength</option><option>Improve stamina</option><option>Improve flexibility</option><option>Enjoy regular movement</option><option>Maintain general wellbeing</option></select></div>
+ <div class="notice">FITAI does not set weight-loss or weight-gain speed targets. Especially for teens, growth and health needs vary. Use these profile details only for general, age-appropriate guidance—not body comparisons or restrictive diets.</div><div class="field"><label>App language</label><select id="language" onchange="setLanguage()"><option value="English">English</option><option value="বাংলা">বাংলা (preview setting)</option></select></div><div class="field"><label>Reminder</label><select id="reminder"><option value="off">No browser reminder</option><option value="water">Water check-in</option><option value="movement">Movement break</option></select></div><button class="btn secondary" onclick="saveProfile()">Save preferences</button><button class="btn secondary" style="margin:10px 0 0 8px" onclick="requestReminder()">Enable reminder</button><p class="muted" style="font-size:12px">Notifications require browser permission. This preview can show a test notification, but it does not schedule reliable background reminders after the page is closed.</p></div></div></section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+const todayKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+let data=JSON.parse(localStorage.getItem('fitaiDemo')||'{"activities":[],"meals":[],"water":0,"profile":{},"ai":{}}');
+data.aiTools=data.aiTools||[
+ {id:'demo',name:'FITAI Demo Coach',type:'Built-in demo',model:'Local sample replies',endpoint:'',builtin:true,enabled:true},
+ {id:'openai',name:'OpenAI / ChatGPT API',type:'OpenAI-compatible API',model:'',endpoint:'',builtin:true,enabled:false},
+ {id:'gemini',name:'Google Gemini API',type:'Gemini API',model:'',endpoint:'',builtin:true,enabled:false},
+ {id:'claude',name:'Anthropic Claude API',type:'Claude API',model:'',endpoint:'',builtin:true,enabled:false},
+ {id:'deepseek',name:'DeepSeek API',type:'OpenAI-compatible API',model:'',endpoint:'',builtin:true,enabled:false}
+];
+data.taskAI=data.taskAI||{};data.defaultAI=data.defaultAI||'demo';
+// API keys intentionally live only in memory and are never written to localStorage.
+const sessionAIKeys=new Map();
+function save(){localStorage.setItem('fitaiDemo',JSON.stringify(data));refresh()}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='calendar')renderCalendar();if(v==='workouts')renderExercises();if(v==='nutrition')renderMeals();if(v==='ai-tools')renderAITools();window.scrollTo({top:0,behavior:'smooth'})}
+$('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-view]');if(b)showView(b.dataset.view)});
+const exercises=[
+ ['🚶','Easy walk','Cardio','Gentle','5–20 min','Walk at a comfortable pace and keep breathing easy.'],
+ ['🧘','Gentle mobility','Mobility','Gentle','5–10 min','Move joints slowly through a comfortable range.'],
+ ['🪑','Chair sit-to-stand','Lower body','Beginner','1–2 sets','Use a stable chair; stand and sit slowly. Stop if uncomfortable.'],
+ ['🧱','Wall push-up','Upper body','Beginner','1–2 sets','Hands on a wall, body in a straight line; bend elbows gently.'],
+ ['🐦','Bird dog','Core','Beginner','1–2 sets','On hands and knees, extend opposite arm and leg with control.'],
+ ['🌉','Glute bridge','Lower body','Beginner','1–2 sets','Lie on your back with knees bent and lift hips gently.'],
+ ['🧍','Standing stretch','Mobility','Gentle','3–5 min','Use easy stretches; never bounce or force a position.'],
+ ['🎵','Dance break','Full body','Gentle','5–15 min','Choose music you enjoy and move in a way that feels good.'],
+ ['🚴','Easy cycling','Cardio','Gentle','10–20 min','Ride in a safe, traffic-free area with a helmet.'],
+ ['🏊','Recreational swimming','Cardio','Gentle','10–20 min','Swim only with qualified supervision and in a safe place.'],
+ ['🧎','Cat-cow mobility','Mobility','Gentle','1–3 min','On hands and knees, gently round and lengthen your back.'],
+ ['🦵','Calf raises','Lower body','Beginner','1–2 sets','Hold a stable support and rise onto your toes slowly.'],
+ ['🧍','Bird-wing shoulder rolls','Upper body','Gentle','1–2 min','Roll shoulders gently without forcing the movement.'],
+ ['🪜','Low step-ups','Lower body','Beginner','1–2 sets','Use a low, stable step and hold a support if needed.'],
+ ['🧘','Balance stand','Full body','Gentle','20–30 sec','Stand near a sturdy support and balance comfortably.'],
+ ['🐈','Dead bug','Core','Beginner','1–2 sets','Lie on your back and move opposite arm and leg slowly.'],
+ ['🏸','Badminton or casual sport','Cardio','Gentle','10–30 min','Play for enjoyment, take breaks and drink water.']
+];
+function renderExercises(){let f=$('focusFilter')?.value||'All',l=$('levelFilter')?.value||'All levels';$('exerciseList').innerHTML=exercises.filter(x=>(f==='All'||x[2]===f)&&(l==='All levels'||x[3]===l)).map(x=>`<div class="item"><div class="item-icon">${x[0]}</div><div class="item-main"><b>${x[1]}</b><span class="muted">${x[2]} · ${x[4]}<br>${x[5]}</span></div><button class="btn small secondary" onclick="prefillActivity('${x[1]}')">Log</button></div>`).join('')}
+function prefillActivity(n){$('activityName').value=n;$('activityName').scrollIntoView({behavior:'smooth',block:'center'})}
+function logActivity(){let n=$('activityName').value.trim();if(!n){$('logMsg').textContent='Enter an activity first.';return}let mins=parseInt($('activityMinutes').value)||0;data.activities.push({name:n,minutes:mins,date:todayKey()});$('activityName').value='';$('activityMinutes').value='';$('logMsg').textContent='Saved!';save()}
+function addWater(){const today=todayKey();data.water=data.waterDate===today?(data.water||0)+1:1;data.waterDate=today;save()}
+function addMeal(){let food=$('foodName').value.trim();if(!food)return alert('Please enter a food or meal.');data.meals.push({type:$('mealType').value,food,notes:$('foodNotes').value,date:todayKey()});$('foodName').value='';$('foodNotes').value='';save()}
+function renderMeals(){let m=data.meals.filter(x=>x.date===todayKey());$('mealList').innerHTML=m.length?m.map(x=>`<div class="item"><div class="item-icon">🍽️</div><div class="item-main"><b>${x.type}: ${esc(x.food)}</b><span class="muted">${esc(x.notes||'')}</span></div></div>`).join(''):'No meals added yet.'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let calMonth=new Date().getMonth(),calYear=new Date().getFullYear();
+function changeMonth(d){calMonth+=d;if(calMonth<0){calMonth=11;calYear--}if(calMonth>11){calMonth=0;calYear++}renderCalendar()}
+function renderCalendar(){let first=new Date(calYear,calMonth,1),last=new Date(calYear,calMonth+1,0);$('monthName').textContent=first.toLocaleDateString(undefined,{month:'long',year:'numeric'});let names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let out=names.map(n=>`<div class="muted" style="text-align:center;font-size:12px">${n}</div>`).join('');for(let i=0;i<first.getDay();i++)out+='<div></div>';for(let d=1;d<=last.getDate();d++){let key=`${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,has=data.activities.some(a=>a.date===key),today=key===todayKey();out+=`<button class="day ${has?'done':''} ${today?'today':''}" onclick="selectDay('${key}')"><b>${d}</b>${has?'✓ activity':''}</button>`}$('calendarGrid').innerHTML=out}
+function selectDay(k){let a=data.activities.filter(x=>x.date===k);$('selectedDay').innerHTML=`<b>${new Date(k+'T12:00:00').toLocaleDateString(undefined,{dateStyle:'full'})}</b><br>${a.length?a.map(x=>esc(x.name)+(x.minutes?' · '+x.minutes+' min':'')).join('<br>'):'No activity logged for this day.'}`}
+function refresh(){let acts=data.activities.filter(a=>{let d=(new Date()-new Date(a.date+'T00:00:00'))/86400000;return d>=0&&d<7});$('sessionCount').textContent=acts.length;$('waterCount').textContent=data.waterDate===todayKey()?data.water||0:0;$('streak').textContent=acts.length?Math.min(acts.length,7)+' days':'0 days';$('recentActivity').innerHTML=data.activities.length?data.activities.slice(-3).reverse().map(a=>`<div class="item"><div class="item-icon">✓</div><div class="item-main"><b>${esc(a.name)}</b><span class="muted">${a.date}${a.minutes?' · '+a.minutes+' min':''}</span></div></div>`).join(''):'No sessions yet. Log a movement session to see it here.';renderMeals()}
+function addBubble(text,me=false){let d=document.createElement('div');d.className='bubble'+(me?' me':'');d.textContent=text;$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight}
+
+async function sendChat(){
+ let q=$('chatInput').value.trim();if(!q)return;
+ $('chatInput').value='';addBubble(q,true);
+ const assigned=data.taskAI.general&&data.taskAI.general!=='default'?data.taskAI.general:data.defaultAI;const id=assigned||'demo',tool=data.aiTools.find(t=>t.id===id&&t.enabled);
+ if(!tool||tool.id==='demo'){addBubble(demoReply(q));return}
+ const key=sessionAIKeys.get(tool.id);
+ if(!tool.endpoint||!tool.model||!key){addBubble('This AI is not fully connected yet. Open AI Tools and add its endpoint, model and API key again. Keys are cleared when you refresh or close this page.');return}
+ const loading=document.createElement('div');loading.className='bubble';loading.textContent='Connecting to '+tool.name+'…';$('chat').appendChild(loading);$('chat').scrollTop=$('chat').scrollHeight;
+ try{
+   const answer=await callAIProvider(tool,key,q);
+   loading.textContent=answer||'The provider returned an empty response.';
+ }catch(err){
+   loading.textContent='Could not reach '+tool.name+': '+(err.message||'Unknown error')+'. Check the endpoint, model, key and provider CORS support. If browser access is blocked, this provider needs a secure backend.';
+ }
+ $('chat').scrollTop=$('chat').scrollHeight;
+}
+function demoReply(q){
+ let s=q.toLowerCase(),r='A good place to start is with a comfortable activity you enjoy, regular meals, water and enough rest. Keep it flexible and listen to your body.';
+ if(s.includes('routine')||s.includes('workout'))r='Try a gentle session: easy walking, comfortable mobility, a few beginner-friendly movements, then a cool-down. Adjust to how you feel and take breaks.';
+ else if(s.includes('breakfast')||s.includes('meal')||s.includes('food'))r='A balanced breakfast idea: oats or whole-grain roti, eggs or yogurt (or beans), plus a fruit. Familiar foods such as rice, dal and vegetables can also fit.';
+ else if(s.includes('squat'))r='For a gentle chair squat, stand in front of a stable chair, move your hips back to lightly touch it, then stand. Move slowly and stop if uncomfortable.';
+ else if(s.includes('water'))r='Try having water with meals, keeping a bottle nearby and taking breaks for a drink, especially in warm weather or during activity.';
+ else if(s.includes('pain')||s.includes('injur'))r='Stop the activity if you feel pain. Tell a parent or trusted adult and ask a healthcare professional for advice.';
+ return r;
+}
+async function callAIProvider(tool,key,userText){
+ const kind=(tool.type||'').toLowerCase(),model=tool.model.trim(),endpoint=tool.endpoint.trim();
+ let url=endpoint,headers={'Content-Type':'application/json'},body;
+ if(kind.includes('gemini')){
+   url+=(url.includes('?')?'&':'?')+'key='+encodeURIComponent(key);
+   body={contents:[{parts:[{text:'You are FITAI, a friendly, age-appropriate wellbeing assistant. Give safe general information, avoid weight-loss or weight-gain targets and restrictive diets, and recommend a trusted adult or qualified professional for health concerns. User: '+userText}]}]};
+ }else if(kind.includes('claude')){
+   headers={'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};
+   body={model,max_tokens:700,system:'You are FITAI, a friendly, age-appropriate wellbeing assistant. Give safe general information, avoid weight-loss or weight-gain targets and restrictive diets, and recommend a trusted adult or qualified professional for health concerns.',messages:[{role:'user',content:userText}]};
+ }else{
+   // OpenAI-compatible endpoint: enter the full chat-completions URL.
+   body={model,messages:[{role:'system',content:'You are FITAI, a friendly, age-appropriate wellbeing assistant. Give safe general information, avoid weight-loss or weight-gain targets and restrictive diets, and recommend a trusted adult or qualified professional for health concerns.'},{role:'user',content:userText}],temperature:0.7};
+   headers.Authorization='Bearer '+key;
+ }
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),30000);
+ let response;
+ try{response=await fetch(url,{method:'POST',headers,body:JSON.stringify(body),signal:controller.signal})}finally{clearTimeout(timeout)}
+ const raw=await response.text();let result;try{result=JSON.parse(raw)}catch{result={raw}}
+ if(!response.ok)throw new Error((result.error&&result.error.message)||result.message||('HTTP '+response.status+' '+(result.raw||'' ).slice(0,180)));
+ if(kind.includes('gemini'))return result.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('\\n')||'No text returned.';
+ if(kind.includes('claude'))return result.content?.map(p=>p.text||'').join('\\n')||'No text returned.';
+ return result.choices?.[0]?.message?.content||result.output_text||'No text returned. Check that this endpoint uses the OpenAI chat-completions response format.';
+}
+
+function quickAsk(q){$('chatInput').value=q;sendChat()}
+function saveAI(){showView('ai-tools')}
+function saveProfile(){data.profile={...data.profile,name:$('userName').value,age:$('userAge').value,height:$('userHeight').value,weight:$('userWeight').value,goal:$('wellGoal').value,setupComplete:true,language:$('language').value,reminder:$('reminder').value};save();$('greeting').textContent=(data.profile.name?'Hello, '+data.profile.name:'Good day')+' 👋';$('profileSummary').textContent=data.profile.goal?'Your focus: '+data.profile.goal:''}
+function finishSetup(){data.profile={name:$('setupName').value,age:$('setupAge').value,height:$('setupHeight').value,weight:$('setupWeight').value,goal:$('setupGoal').value,setupComplete:true};save();$('onboard').classList.remove('show');$('userName').value=data.profile.name||'';$('userAge').value=data.profile.age||'';$('userHeight').value=data.profile.height||'';$('userWeight').value=data.profile.weight||'';$('wellGoal').value=data.profile.goal||'Build healthy habits';$('greeting').textContent=(data.profile.name?'Hello, '+data.profile.name:'Good day')+' 👋';$('profileSummary').textContent='Your focus: '+(data.profile.goal||'Build healthy habits')}
+
+function setLanguage(){const lang=$('language').value;document.documentElement.lang=lang==='বাংলা'?'bn':'en';$('aiMsg').textContent=lang==='বাংলা'?'ভাষার পছন্দ সংরক্ষণ করতে Save preferences চাপুন।':'Press Save preferences to store your language choice.';}
+async function requestReminder(){if(!('Notification'in window)){alert('This browser does not support notifications.');return}let p=await Notification.requestPermission();if(p==='granted'){new Notification('FITAI reminder',{body:'Take a gentle moment for your wellbeing 🌱'});alert('Permission enabled. This demo can show a test reminder, but cannot schedule background notifications.')}else alert('Notification permission was not granted.')}
+let walkMap=null,walkLine=null,walkWatch=null,walkPoints=[],walkStart=0,walkTimer=null,walkMeters=0;
+function initMap(){if(walkMap||!window.L)return;walkMap=L.map('walkMap').setView([23.5,90.3],7);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(walkMap);walkLine=L.polyline([],{color:'#62e6bd',weight:5}).addTo(walkMap)}
+function updateWalkStats(){ $('walkDistance').textContent=(walkMeters/1000).toFixed(2)+' km';let sec=Math.max(0,Math.floor((Date.now()-walkStart)/1000));$('walkDuration').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+function haversine(a,b){const R=6371000,toRad=x=>x*Math.PI/180,dLat=toRad(b.lat-a.lat),dLon=toRad(b.lng-a.lng),x=Math.sin(dLat/2)**2+Math.cos(toRad(a.lat))*Math.cos(toRad(b.lat))*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function startWalk(){if(!navigator.geolocation){$('gpsStatus').textContent='GPS unavailable';return}if(!window.isSecureContext){$('gpsStatus').textContent='Use HTTPS or localhost';alert('GPS needs a secure website (HTTPS) or localhost.');return}if(walkWatch!==null)return;initMap();walkPoints=[];walkMeters=0;walkStart=Date.now();$('gpsStatus').textContent='Requesting permission…';$('startWalk').disabled=true;$('stopWalk').disabled=false;walkTimer=setInterval(updateWalkStats,1000);walkWatch=navigator.geolocation.watchPosition(pos=>{let pt={lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy};if(pt.accuracy>60){$('gpsStatus').textContent='Weak GPS signal';return}let prev=walkPoints[walkPoints.length-1];if(prev){let d=haversine(prev,pt);if(d>1&&d<100)walkMeters+=d}walkPoints.push(pt);walkLine.setLatLngs(walkPoints.map(p=>[p.lat,p.lng]));walkMap.setView([pt.lat,pt.lng],16);$('gpsStatus').textContent='Tracking · ±'+Math.round(pt.accuracy)+'m';updateWalkStats()},err=>{$('gpsStatus').textContent=err.code===1?'Permission denied':'GPS signal unavailable';stopWalk(false)},{enableHighAccuracy:true,maximumAge:1000,timeout:15000})}
+function stopWalk(saveIt=true){if(walkWatch!==null){navigator.geolocation.clearWatch(walkWatch);walkWatch=null}if(walkTimer){clearInterval(walkTimer);walkTimer=null}$('startWalk').disabled=false;$('stopWalk').disabled=true;updateWalkStats();$('gpsStatus').textContent='Stopped';if(saveIt&&walkPoints.length>1){data.walks=data.walks||[];data.walks.push({date:todayKey(),distance:walkMeters,duration:Math.floor((Date.now()-walkStart)/1000),points:walkPoints});save()}renderWalkHistory()}
+function renderWalkHistory(){let a=data.walks||[];$('walkHistory').innerHTML=a.length?a.slice().reverse().map(w=>`<div class="item"><div class="item-icon">📍</div><div class="item-main"><b>${w.date} · ${(w.distance/1000).toFixed(2)} km</b><span class="muted">${Math.floor(w.duration/60)} min · route saved on this device</span></div></div>`).join(''):'No walks saved yet.'}
+function clearWalkData(){if(confirm('Delete all locally saved walk routes and GPS points?')){data.walks=[];save();if(walkLine)walkLine.setLatLngs([]);renderWalkHistory()}}
+function finishSetupIfNeeded(){if(!data.profile||!data.profile.setupComplete){$('onboard').classList.add('show');}}
+
+function safeId(){return 'custom_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7)}
+function renderAITools(){
+ const list=$('aiToolList');if(!list)return;
+ list.innerHTML=data.aiTools.map(t=>`<div class="tool-card"><div class="row"><b>${esc(t.name)}</b><span class="tag">${t.enabled?'Enabled':'Disabled'}</span></div><div class="tool-meta">${esc(t.type)} · ${esc(t.model||'Model not configured')}${t.endpoint?' · '+esc(t.endpoint):''}</div><div class="tool-actions"><button class="btn small secondary" onclick="toggleAITool('${t.id}')">${t.enabled?'Disable':'Enable'}</button><button class="btn small secondary" onclick="makeDefaultAI('${t.id}')">Set default</button>${!t.builtin?`<button class="btn small secondary" onclick="removeAITool('${t.id}')">Remove</button>`:''}</div></div>`).join('');
+ const opts=data.aiTools.filter(t=>t.enabled).map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
+ $('defaultAI').innerHTML=opts||'<option value="">No enabled tools</option>';
+ if(data.aiTools.some(t=>t.id===data.defaultAI&&t.enabled))$('defaultAI').value=data.defaultAI;
+ const tasks=[['general','General chat'],['fitness','Fitness guidance'],['nutrition','Food & nutrition'],['exercise','Exercise explanations'],['image','Image understanding']];
+ $('taskAssignments').innerHTML=tasks.map(([k,label])=>`<div class="field"><label>${label}</label><select data-task="${k}"><option value="default">Use default AI</option>${data.aiTools.filter(t=>t.enabled).map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select></div>`).join('');
+ document.querySelectorAll('[data-task]').forEach(el=>el.value=data.taskAI[el.dataset.task]||'default');
+}
+function addCustomAI(){
+ const name=$('customAIName').value.trim(),type=$('customAIType').value,endpoint=$('customAIEndpoint').value.trim(),model=$('customAIModel').value.trim(),key=$('customAIKey').value;
+ if(!name||!endpoint){$('customAIMsg').textContent='Add a tool name and endpoint.';return}
+ try{const u=new URL(endpoint);if(!['https:','http:'].includes(u.protocol))throw 0}catch(e){$('customAIMsg').textContent='Enter a valid HTTP or HTTPS endpoint.';return}
+ const id=safeId();data.aiTools.push({id,name,type,endpoint,model,builtin:false,enabled:true,hasSessionKey:!!key});if(key)sessionAIKeys.set(id,key);
+ // Deliberately do not persist API keys in localStorage or this exported configuration.
+ $('customAIKey').value='';$('customAIName').value='';$('customAIEndpoint').value='';$('customAIModel').value='';
+ save();renderAITools();$('customAIMsg').textContent=key?'Tool added and ready for a live test in this browser session.':'Tool added. Add its API key to connect it.';
+}
+function toggleAITool(id){let t=data.aiTools.find(x=>x.id===id);if(!t)return;t.enabled=!t.enabled;if(!t.enabled&&data.defaultAI===id)data.defaultAI='demo';save();renderAITools()}
+function makeDefaultAI(id){let t=data.aiTools.find(x=>x.id===id);if(!t||!t.enabled)return;data.defaultAI=id;save();renderAITools()}
+function setDefaultAI(){data.defaultAI=$('defaultAI').value;save()}
+function removeAITool(id){if(!confirm('Remove this custom AI tool?'))return;data.aiTools=data.aiTools.filter(x=>x.id!==id);sessionAIKeys.delete(id);if(data.defaultAI===id)data.defaultAI='demo';Object.keys(data.taskAI).forEach(k=>{if(data.taskAI[k]===id)delete data.taskAI[k]});save();renderAITools()}
+function saveTaskAssignments(){document.querySelectorAll('[data-task]').forEach(el=>data.taskAI[el.dataset.task]=el.value);save();$('aiTestResult').textContent='Task assignments saved on this browser.'}
+async function checkAISetup(){let t=data.aiTools.find(x=>x.id===$('defaultAI').value);if(!t){$('aiTestResult').textContent='Choose an enabled AI tool first.';return}if(t.id==='demo'){$('aiTestResult').textContent='Demo coach is ready. It uses sample replies, not live AI.';return}let key=sessionAIKeys.get(t.id);if(!t.endpoint||!t.model||!key){$('aiTestResult').textContent='Missing endpoint, model or session API key. Add the tool again with all three fields.';return}$('aiTestResult').textContent='Sending a real test request…';try{let answer=await callAIProvider(t,key,'Reply with exactly: FITAI connection successful.');$('aiTestResult').textContent='Connection worked. Provider reply: '+answer.slice(0,220)}catch(e){$('aiTestResult').textContent='Connection failed: '+(e.message||'Unknown error')+'. Check settings and CORS support.'}}
+function exportAITools(){let clean={aiTools:data.aiTools.map(({hasSessionKey,...t})=>t),defaultAI:data.defaultAI,taskAI:data.taskAI};let blob=new Blob([JSON.stringify(clean,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fitai-ai-tools-settings.json';a.click();URL.revokeObjectURL(url)}
+
+$('dateLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});refresh();renderExercises();renderCalendar();renderWalkHistory();renderAITools();
+if(data.profile.name){$('userName').value=data.profile.name;$('greeting').textContent='Hello, '+data.profile.name+' 👋'}
+$('userAge').value=data.profile.age||'';$('userHeight').value=data.profile.height||'';$('userWeight').value=data.profile.weight||'';$('wellGoal').value=data.profile.goal||'Build healthy habits';$('profileSummary').textContent=data.profile.goal?'Your focus: '+data.profile.goal:'';
+if(data.ai.provider)$('provider').value=data.ai.provider;if(data.ai.model)$('modelName').value=data.ai.model;
+if(!data.profile||!data.profile.setupComplete)finishSetupIfNeeded();
+
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
